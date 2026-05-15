@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Skill Match AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Skill Match AI</h2>
+</div>
+
+<div class="main-container">
+
+<h1 class="hero-title">AI Resume Analyzer</h1>
+
+<p class="hero-subtitle">
+Upload your resume and discover the best career opportunities based on your skills
+</p>
+
+<div class="upload-card">
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+
+<h3>Upload Your Resume</h3>
+
+<input type="file" name="resume" required>
+
+<br><br>
+
+<button type="submit" class="analyze-btn">
+Analyze Resume
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

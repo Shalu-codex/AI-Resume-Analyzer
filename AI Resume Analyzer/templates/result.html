@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Skill Match AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="result-container">
+
+<h1 class="result-title">Analysis Complete</h1>
+
+<div class="result-grid">
+
+<!-- AI Feedback -->
+<div class="card">
+<h3>AI Feedback</h3>
+
+<ul class="feedback-list">
+{% for f in feedback %}
+<li>{{ f }}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+<!-- Resume Score -->
+<div class="card">
+
+<h3>Resume Score</h3>
+
+<div class="score-bar">
+<div class="score-fill"></div>
+</div>
+
+<p>85% Match</p>
+
+</div>
+
+<!-- Detected Skills -->
+<div class="card">
+
+<h3>Detected Skills</h3>
+
+<div class="skills">
+{% for skill in skills %}
+<span class="skill">{{ skill }}</span>
+{% endfor %}
+</div>
+
+<div class="skill-insights">
+<h4>Skill Insights</h4>
+
+<p>
+You have a strong foundation in 
+<b>{{ skills | length }}</b> technical skills.
+Your profile shows a mix of 
+{% if "html" in skills or "css" in skills %} front-end {% endif %}
+{% if "python" in skills or "java" in skills %} and programming {% endif %}
+skills.
+</p>
+</div>
+
+</div>
+
+<!-- Recommended Jobs -->
+<div class="card">
+
+<h3>Recommended Jobs</h3>
+
+{% for job in jobs %}
+
+<div class="card job-card">
+
+<h4>{{ job }}</h4>
+
+<p class="job-meta">
+🏢 TechCorp Pvt Ltd | 📍 Bangalore | 💰 ₹6-12 LPA
+</p>
+
+<p>Match Score: 85%</p>
+
+<p style="font-size:13px;color:#94a3b8;">
+Apply through multiple platforms:
+</p>
+
+<div class="job-links">
+<a href="https://www.linkedin.com/jobs/search/?keywords={{ job }}" target="_blank">LinkedIn</a>
+<a href="https://www.naukri.com/{{ job }}-jobs" target="_blank">Naukri</a>
+<a href="https://www.indeed.com/jobs?q={{ job }}" target="_blank">Indeed</a>
+<a href="https://www.foundit.in/srp/results?query={{ job }}" target="_blank">Foundit</a>
+<a href="https://www.timesjobs.com/candidate/job-search.html?txtKeywords={{ job }}" target="_blank">TimesJobs</a>
+</div>
+
+</div>
+
+{% endfor %}
+
+<br>
+
+<a href="/" class="analyze-btn">Analyze Another Resume</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
